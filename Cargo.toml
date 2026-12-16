@@ -1,0 +1,24 @@
+[package]
+name = "k8s-resource-dashboard"
+version = "0.1.0"
+edition = "2021"
+description = "Fast native desktop dashboard for spotting over-requested K8s workloads. Shells out to your own kubectl — no cluster-side footprint."
+
+[dependencies]
+eframe = "0.28"          # egui + windowing (pure-Rust immediate-mode GUI)
+egui = "0.28"
+egui_extras = { version = "0.28", features = ["syntect"] }  # TableBuilder + YAML highlight
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"          # decode Secret data values
+rfd = "0.14"             # native open/save file dialogs
+rust_xlsxwriter = "0.79" # write .xlsx exports
+# Bounded worker pool for parallel-but-throttled kubectl calls.
+rayon = "1"
+# Cheap cross-thread channels for streaming results back to the UI.
+crossbeam-channel = "0.5"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
